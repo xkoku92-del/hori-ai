@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e13">
+  <meta name="description" content="Hori AI — one clear workspace for thinking, making and getting things done.">
+  <title>Hori AI — Your clear space to think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#" aria-label="Hori AI home"><span class="brand-mark"><i></i><b></b><em></em></span><span>hori<span class="brand-ai">.ai</span></span></a>
+        <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close sidebar">×</button>
+      </div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span> New chat <kbd>⌘ K</kbd></button>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> Chat</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Library</button>
+        <button class="nav-item" data-view="models"><span class="nav-icon">⌘</span> Models <span class="nav-count">6</span></button>
+      </nav>
+      <div class="side-label-row"><span>RECENT</span><button class="dots" aria-label="Recent options">•••</button></div>
+      <div class="recent-list" id="recentList">
+        <button class="recent-item selected"><span class="recent-dot"></span><span>Welcome to Hori</span></button>
+        <button class="recent-item"><span class="recent-dot"></span><span>Plan a weekend away</span></button>
+        <button class="recent-item"><span class="recent-dot"></span><span>Ideas for my new project</span></button>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="credit-card">
+        <div class="credit-card-top"><span class="credit-gem">✳</span><span>Preview credits</span><span class="credit-demo">DEMO</span></div>
+        <div class="credit-meter"><span id="creditBar"></span></div>
+        <div class="credit-foot"><span id="creditLabel">8,400 / 10,000</span><button id="manageCredits">Manage</button></div>
+      </div>
+      <div class="user-row">
+        <div class="avatar">H</div><div class="user-info"><b>Hori owner</b><span>Personal workspace</span></div>
+        <button class="icon-btn settings-btn" id="settingsBtn" title="Owner settings" aria-label="Owner settings">⚙</button>
+      </div>
+      <div class="sidebar-foot">A clearer way forward.</div>
+    </aside>
+
+    <main class="main-view">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open sidebar">☰</button>
+        <div class="top-left">
+          <div class="model-wrap">
+            <button class="model-current" id="modelToggle" aria-expanded="false">
+              <span class="model-glyph" id="selectedGlyph">✳</span><span id="selectedName">Hori Apex</span><span class="model-pill" id="selectedPill">FLAGSHIP</span><span class="chevron">⌄</span>
+            </button>
+            <div class="model-menu hidden" id="modelMenu"></div>
+          </div>
+          <span class="top-divider"></span><span class="top-workspace">Personal</span>
+        </div>
+        <div class="top-actions"><span class="preview-status"><span class="status-dot"></span><span id="statusText">Preview mode</span></span><button class="upgrade-btn" id="ownerTop">Owner settings <span>↗</span></button><button class="avatar mini-avatar">H</button></div>
+      </header>
+
+      <section class="chat-scroll" id="chatScroll">
+        <div class="welcome" id="welcome">
+          <div class="welcome-eyebrow"><span class="eyebrow-line"></span> YOUR AI, YOUR WAY <span class="eyebrow-line"></span></div>
+          <div class="welcome-mark"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="core">h</span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
+          <h1>A little more <em>possible.</em></h1>
+          <p>One calm space to think it through, make it real, and move forward.</p>
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="Help me plan my week so I have time for focused work and rest."><span class="prompt-icon indigo">◷</span><span><b>Find my focus</b><small>Make a plan that feels doable</small></span><span class="prompt-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Help me turn a rough idea into a clear first draft. Ask what you need to know."><span class="prompt-icon coral">✎</span><span><b>Make something</b><small>Start with a blank page</small></span><span class="prompt-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Explain a complicated topic in plain language, then give me a small example."><span class="prompt-icon mint">◉</span><span><b>Understand it</b><small>Make the complex feel simple</small></span><span class="prompt-arrow">↗</span></button>
+            <button class="prompt-card" data-prompt="Help me research this carefully. Separate verified facts from things that need checking."><span class="prompt-icon gold">⌕</span><span><b>Explore a question</b><small>Follow a line of curiosity</small></span><span class="prompt-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages hidden" id="messages"></div>
+        <div class="typing-indicator hidden" id="typingIndicator"><span></span><span></span><span></span><i>Hori is thinking</i></div>
+      </section>
+
+      <div class="composer-area">
+        <div class="composer-shell">
+          <textarea id="messageInput" rows="1" placeholder="Ask anything, or start with an idea…" aria-label="Message Hori"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-tools"><button class="tool-btn" id="attachBtn" title="Add a file (not connected)" aria-label="Add a file">＋</button><span class="tool-separator"></span><button class="media-toggle" id="imageToggle" title="Create an image">▧ Image</button><button class="media-toggle" id="videoToggle" title="Create a short local motion-graphics video with Hori Create">▣ Video</button><button class="web-toggle" id="webToggle"><span class="web-icon">⌕</span> Search the web <span class="toggle-track"><i></i></span></button><span class="tool-hint">Hori can make mistakes. Check important details.</span></div>
+            <div class="composer-actions"><span class="model-mini"><span id="composerModelGlyph">✳</span> <b id="composerModelName">Apex</b></span><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div>
+          </div>
+        </div>
+        <div class="composer-caption">Hori can help with many things. Your judgment stays in the loop.</div>
+      </div>
+      <footer class="main-footer"><span>Hori AI</span><span>Made for clearer days <span class="footer-star">✦</span></span><button id="aboutBtn">About this preview</button></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="modal-kicker">YOUR WORKSPACE</div><h2 id="modalTitle">Owner settings</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+      <div class="settings-tabs"><button class="settings-tab active" data-tab="credits">Credits & limits</button><button class="settings-tab" data-tab="models">Model profiles</button><button class="settings-tab" data-tab="about">About Hori</button></div>
+      <div class="settings-panel" id="settingsPanel"></div>
+      <div class="modal-bottom"><span><i class="status-dot"></i> Preview settings are stored on this device</span><button class="done-btn" id="doneBtn">Done</button></div>
+    </section>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

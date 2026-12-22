@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+models/store/
+models/blobs/
+previews/*.webm
+evaluation-results.csv
+*.log
+.DS_Store
+Thumbs.db
